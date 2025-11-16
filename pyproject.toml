@@ -1,7 +1,7 @@
 [project]
 name = "tpm2boundcsrgenerator"
 version = "0.1.0"
-description = "Add your description here"
+description = "A library to create a TPM2 bound CSR"
 readme = "README.md"
 authors = [
     { name = "vasuper", email = "vasu3797@gmail.com" }

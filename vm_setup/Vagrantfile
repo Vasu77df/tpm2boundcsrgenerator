@@ -1,0 +1,41 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+
+# Docs:
+# https://vagrant-libvirt.github.io/vagrant-libvirt/configuration.html
+
+Vagrant.configure("2") do |config|
+  config.vagrant.plugins = ["vagrant-libvirt"]
+  config.vm.provider "libvirt"
+  config.vm.define :test_vm
+  config.vm.provider :libvirt do |libvirt|
+    # enable fake TPM
+    libvirt.tpm_model = 'tpm-tis'
+    libvirt.tpm_type = 'passthrough'
+    libvirt.tpm_path = '/dev/tpm0'
+    # enable UEFI boot
+    # libvirt.loader = "/usr/share/OVMF/x64/OVMF_CODE.4m.fd"
+    # libvirt.nvram = "/usr/share/ovmf/x64/OVMF_VARS.4m.fd"
+    # 4GB RAM
+    libvirt.memory = 4096
+    # hardware acceleration, on linux machines us kvm
+    libvirt.driver = "kvm"
+    # defaults do not function off local boot for some reason
+    libvirt.video_type = "virtio"
+    # Config for the private network vagrant-libvirt uses for management operation of the VM
+    # All VMs will have interface connected to this network and an IP address dynamically assigned
+    config.ssh.username = 'root'
+    libvirt.boot 'cdrom'
+    libvirt.boot 'hd'
+
+    libvirt.storage :file, :device => :cdrom,
+      :path => '/var/lib/libvirt/images/debian-13.1.0-amd64-netinst.iso'
+    libvirt.storage :file,
+      :size => '64G',
+      :device => 'vda',
+      :type => 'qcow2',
+      :pool => 'default',
+      :path => 'test_vm-debian13.qcow2'
+  end
+end

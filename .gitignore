@@ -15,6 +15,7 @@ parts/
 sdist/
 var/
 wheels/
+vm_setup/.vagrant/
 *.egg-info/
 .installed.cfg
 *.egg
